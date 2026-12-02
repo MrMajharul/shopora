@@ -3,7 +3,9 @@ export {
   MOCK_PRODUCTS,
   PRODUCTS,
   PRODUCT_CATEGORIES,
+  getBestSellers,
   getFeaturedProducts,
+  getNewArrivals,
   getProductBySlug,
   getProductsByCategory,
 } from "./products";

@@ -363,6 +363,18 @@ export function getFeaturedProducts(): Product[] {
   return PRODUCTS.filter((product) => product.featured);
 }
 
+export function getBestSellers(limit = 4): Product[] {
+  return [...PRODUCTS]
+    .sort((a, b) => b.reviewCount - a.reviewCount || b.rating - a.rating)
+    .slice(0, limit);
+}
+
+export function getNewArrivals(limit = 4): Product[] {
+  const bestSellerIds = new Set(getBestSellers(4).map((item) => item.id));
+  const candidates = PRODUCTS.filter((product) => !bestSellerIds.has(product.id));
+  return candidates.slice(0, limit);
+}
+
 export function getProductBySlug(slug: string): Product | undefined {
   return PRODUCTS.find((product) => product.slug === slug);
 }
