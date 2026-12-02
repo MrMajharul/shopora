@@ -1,5 +1,7 @@
 import { ArrowUpRight } from "lucide-react";
+import { getFeaturedProducts } from "@/data";
 import { DESIGN_TOKENS, SITE_CONFIG } from "@/lib";
+import { ProductGrid } from "@/components/shop";
 import { Badge, Container, Divider, SectionHeader } from "@/components/ui";
 
 const TOKEN_SWATCHES = [
@@ -10,9 +12,11 @@ const TOKEN_SWATCHES = [
 ] as const;
 
 /**
- * Minimal editorial foundation landing shell verifying layout, spacing, and design tokens.
+ * Editorial home shell showcasing the Shopora design system and featured product grid.
  */
 export function FoundationShell() {
+  const featuredProducts = getFeaturedProducts();
+
   return (
     <div className="py-12 sm:py-16 lg:py-24">
       <Container className="space-y-16 lg:space-y-24">
@@ -22,7 +26,7 @@ export function FoundationShell() {
             <div className="flex items-center gap-3">
               <Badge variant="accent">Edition I / 2026</Badge>
               <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-secondary">
-                01 / 04 · Foundation
+                01 / 04 · Atelier
               </span>
             </div>
 
@@ -38,25 +42,29 @@ export function FoundationShell() {
           <div className="border border-border bg-surface p-6 sm:p-8 lg:col-span-5">
             <div className="flex items-center justify-between border-b border-border pb-4">
               <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-secondary">
-                System Status
+                Collection Summary
               </span>
               <span className="inline-flex items-center gap-1.5 text-[11px] uppercase tracking-[0.14em] text-primary">
-                <span>Base Layout Ready</span>
+                <span>14 Curated Pieces</span>
                 <ArrowUpRight className="h-3.5 w-3.5 text-accent" strokeWidth={1.5} />
               </span>
             </div>
             <dl className="mt-5 space-y-3 text-xs">
               <div className="flex items-center justify-between">
-                <dt className="text-secondary">Architecture</dt>
-                <dd className="font-medium text-primary">Next.js App Router</dd>
+                <dt className="text-secondary">Categories</dt>
+                <dd className="font-medium text-primary">
+                  Clothing · Accessories · Home &amp; Living
+                </dd>
               </div>
               <div className="flex items-center justify-between">
                 <dt className="text-secondary">State</dt>
                 <dd className="font-medium text-primary">Zustand Persistent Bag</dd>
               </div>
               <div className="flex items-center justify-between">
-                <dt className="text-secondary">Styling</dt>
-                <dd className="font-medium text-primary">Tailwind CSS Tokens</dd>
+                <dt className="text-secondary">Shipping</dt>
+                <dd className="font-medium text-primary">
+                  Complimentary over ${SITE_CONFIG.freeShippingThreshold}
+                </dd>
               </div>
             </dl>
           </div>
@@ -64,10 +72,24 @@ export function FoundationShell() {
 
         <Divider />
 
-        {/* Design System Tokens Preview */}
+        {/* Featured Products Preview */}
         <section className="space-y-8">
           <SectionHeader
             index="02 / 04"
+            eyebrow="Featured Selection"
+            title="Curated Atelier Objects"
+            description="Selected garments, leather goods, and architectural home pieces crafted in natural materials."
+          />
+
+          <ProductGrid products={featuredProducts} columns={4} />
+        </section>
+
+        <Divider />
+
+        {/* Design System Tokens Preview */}
+        <section className="space-y-8">
+          <SectionHeader
+            index="03 / 04"
             eyebrow="Design System"
             title="Shopora Visual Foundation"
             description="Warm ivory canvas paired with obsidian ink, muted stone secondary typography, and brushed camel accents."

@@ -1,44 +1,28 @@
-export type ProductCategory =
-  | "outerwear"
-  | "knitwear"
-  | "tailoring"
-  | "dresses"
-  | "accessories"
-  | "footwear";
+export type ProductCategory = "Clothing" | "Accessories" | "Home & Living";
 
-export type ProductSize = "XS" | "S" | "M" | "L" | "XL" | "OS";
-
-export type ProductBadge = "New In" | "Edition" | "Limited";
+export type ProductSize = "XXS" | "XS" | "S" | "M" | "L" | "XL" | "OS";
 
 export interface ProductColor {
   name: string;
   hex: string;
 }
 
-export interface ProductImage {
-  src: string;
-  alt: string;
-}
-
 export interface Product {
   id: string;
   slug: string;
-  sku: string;
   name: string;
-  subtitle: string;
+  category: ProductCategory;
   description: string;
   price: number;
-  compareAtPrice?: number;
-  currency: "USD" | "EUR";
-  category: ProductCategory;
-  collection: string;
-  badge?: ProductBadge;
-  colors: ProductColor[];
-  sizes: ProductSize[];
-  images: ProductImage[];
-  materials: string[];
-  inStock: boolean;
+  originalPrice?: number;
+  image: string;
+  images: string[];
+  rating: number;
+  reviewCount: number;
+  availableSizes?: ProductSize[];
+  availableColors: ProductColor[];
   featured: boolean;
+  inStock: boolean;
 }
 
 export type SortOption = "featured" | "newest" | "price-asc" | "price-desc";

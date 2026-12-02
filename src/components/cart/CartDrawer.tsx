@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { Minus, Plus, ShoppingBag, Trash2, X } from "lucide-react";
 import { useEffect } from "react";
@@ -121,8 +122,20 @@ export function CartDrawer() {
             <ul className="divide-y divide-border">
               {items.map((item) => (
                 <li key={item.key} className="flex gap-4 py-5 first:pt-0">
-                  <div className="flex h-24 w-20 shrink-0 items-center justify-center border border-border bg-surface text-[10px] uppercase tracking-[0.12em] text-secondary">
-                    {item.size}
+                  <div className="relative h-24 w-20 shrink-0 overflow-hidden border border-border bg-surface">
+                    {item.image ? (
+                      <Image
+                        src={item.image}
+                        alt={item.name}
+                        fill
+                        sizes="80px"
+                        className="object-cover"
+                      />
+                    ) : (
+                      <span className="flex h-full w-full items-center justify-center text-[10px] uppercase tracking-[0.12em] text-secondary">
+                        {item.size}
+                      </span>
+                    )}
                   </div>
                   <div className="flex flex-1 flex-col justify-between">
                     <div className="flex items-start justify-between gap-2">
