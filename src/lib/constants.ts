@@ -10,6 +10,8 @@ export const SITE_CONFIG: SiteConfig = {
   freeShippingThreshold: 100,
 };
 
+export const STANDARD_SHIPPING_FEE = 12;
+
 export const DESIGN_TOKENS = {
   background: "#FAF9F6",
   primary: "#171717",

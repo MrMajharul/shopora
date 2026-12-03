@@ -29,10 +29,14 @@ export interface CartStoreState {
   items: CartItem[];
   isOpen: boolean;
   hasHydrated: boolean;
-  addItem: (payload: AddToCartPayload) => void;
+  lastError: string | null;
+  addItem: (payload: AddToCartPayload) => boolean;
   removeItem: (key: string) => void;
   updateQuantity: (key: string, quantity: number) => void;
+  increaseQuantity: (key: string) => void;
+  decreaseQuantity: (key: string) => void;
   clearCart: () => void;
+  clearError: () => void;
   openCart: () => void;
   closeCart: () => void;
   toggleCart: () => void;
