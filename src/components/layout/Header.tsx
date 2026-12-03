@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { Menu, Search, ShoppingBag, User, X } from "lucide-react";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { PRIMARY_NAV_ITEMS } from "@/data";
@@ -16,6 +16,7 @@ import { MobileMenu } from "./MobileMenu";
  */
 export function Header() {
   const pathname = usePathname();
+  const router = useRouter();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
@@ -41,7 +42,14 @@ export function Header() {
 
   const handleSearchSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
+    const trimmed = searchQuery.trim();
     setSearchOpen(false);
+    if (trimmed) {
+      router.push(`/shop?q=${encodeURIComponent(trimmed)}`);
+      setSearchQuery("");
+    } else {
+      router.push("/shop");
+    }
   };
 
   return (

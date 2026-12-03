@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { cn } from "@/lib";
 import type { Product } from "@/types";
 import { ProductCard } from "./ProductCard";
@@ -6,6 +7,7 @@ interface ProductGridProps {
   products: Product[];
   columns?: 2 | 3 | 4;
   emptyMessage?: string;
+  emptyAction?: ReactNode;
   className?: string;
 }
 
@@ -22,14 +24,16 @@ export function ProductGrid({
   products,
   columns = 4,
   emptyMessage = "No pieces match your current selection.",
+  emptyAction,
   className,
 }: ProductGridProps) {
   if (products.length === 0) {
     return (
-      <div className="flex min-h-56 items-center justify-center border border-border bg-surface/50 px-6 py-12 text-center">
-        <p className="text-xs uppercase tracking-[0.16em] text-secondary">
+      <div className="flex min-h-64 flex-col items-center justify-center gap-4 border border-border bg-surface/50 px-6 py-16 text-center">
+        <p className="max-w-md text-xs uppercase tracking-[0.16em] leading-relaxed text-secondary">
           {emptyMessage}
         </p>
+        {emptyAction}
       </div>
     );
   }
