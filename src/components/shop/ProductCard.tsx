@@ -68,7 +68,7 @@ export function ProductCard({
       {/* Product Media Frame */}
       <div className="relative aspect-[3/4] w-full overflow-hidden border border-border bg-surface">
         <Link
-          href={`/shop/${product.slug}`}
+          href={`/product/${product.slug}`}
           aria-label={`View ${product.name}`}
           className="block h-full w-full"
         >
@@ -173,7 +173,7 @@ export function ProductCard({
           </div>
 
           <h3 className="text-sm font-normal leading-snug text-primary transition-colors duration-200 group-hover:text-primary/80">
-            <Link href={`/shop/${product.slug}`} className="line-clamp-1">
+            <Link href={`/product/${product.slug}`} className="line-clamp-1">
               {product.name}
             </Link>
           </h3>

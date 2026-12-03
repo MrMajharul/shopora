@@ -8,4 +8,5 @@ export {
   getNewArrivals,
   getProductBySlug,
   getProductsByCategory,
+  getRelatedProducts,
 } from "./products";

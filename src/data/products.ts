@@ -382,3 +382,19 @@ export function getProductBySlug(slug: string): Product | undefined {
 export function getProductsByCategory(category: ProductCategory): Product[] {
   return PRODUCTS.filter((product) => product.category === category);
 }
+
+export function getRelatedProducts(product: Product, limit = 4): Product[] {
+  const sameCategory = PRODUCTS.filter(
+    (candidate) =>
+      candidate.id !== product.id && candidate.category === product.category,
+  );
+
+  if (sameCategory.length >= limit) {
+    return sameCategory.slice(0, limit);
+  }
+
+  const existingIds = new Set([product.id, ...sameCategory.map((item) => item.id)]);
+  const fallback = PRODUCTS.filter((candidate) => !existingIds.has(candidate.id));
+
+  return [...sameCategory, ...fallback].slice(0, limit);
+}

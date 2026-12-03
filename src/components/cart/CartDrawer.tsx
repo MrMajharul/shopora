@@ -140,11 +140,15 @@ export function CartDrawer() {
                   <div className="flex flex-1 flex-col justify-between">
                     <div className="flex items-start justify-between gap-2">
                       <div>
-                        <p className="text-xs font-medium text-primary">
+                        <Link
+                          href={`/product/${item.slug}`}
+                          onClick={closeCart}
+                          className="text-xs font-medium text-primary transition-colors hover:text-accent"
+                        >
                           {item.name}
-                        </p>
+                        </Link>
                         <p className="mt-1 text-[11px] text-secondary">
-                          {item.color.name} · Size {item.size}
+                          {item.color.name} · {item.size === "OS" ? "One Size" : `Size ${item.size}`}
                         </p>
                       </div>
                       <button
