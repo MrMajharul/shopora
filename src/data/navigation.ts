@@ -22,7 +22,7 @@ export const FOOTER_COLUMNS: FooterColumn[] = [
     links: [
       { label: "Shipping & Delivery", href: "/contact#shipping" },
       { label: "Returns & Exchanges", href: "/contact#returns" },
-      { label: "Size & Fit Guide", href: "/shop#size-guide" },
+      { label: "Size & Fit Guide", href: "/about#size-guide" },
       { label: "Care Instructions", href: "/about#care" },
       { label: "Client Concierge", href: "/contact" },
     ],

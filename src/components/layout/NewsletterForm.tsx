@@ -2,6 +2,7 @@
 
 import { ArrowRight, Check } from "lucide-react";
 import { useState, type FormEvent } from "react";
+import { useToastStore } from "@/store";
 
 /**
  * Demo-only newsletter subscription form with inline validation and confirmation state.
@@ -9,6 +10,7 @@ import { useState, type FormEvent } from "react";
 export function NewsletterForm() {
   const [email, setEmail] = useState("");
   const [submittedEmail, setSubmittedEmail] = useState<string | null>(null);
+  const showToast = useToastStore((state) => state.showToast);
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -17,6 +19,11 @@ export function NewsletterForm() {
 
     setSubmittedEmail(trimmed);
     setEmail("");
+    showToast({
+      title: "Subscribed to dispatch (demo)",
+      description: trimmed,
+      variant: "success",
+    });
   };
 
   if (submittedEmail) {

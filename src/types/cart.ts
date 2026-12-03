@@ -25,12 +25,16 @@ export interface AddToCartPayload {
   quantity?: number;
 }
 
+export interface AddToCartOptions {
+  openDrawer?: boolean;
+}
+
 export interface CartStoreState {
   items: CartItem[];
   isOpen: boolean;
   hasHydrated: boolean;
   lastError: string | null;
-  addItem: (payload: AddToCartPayload) => boolean;
+  addItem: (payload: AddToCartPayload, options?: AddToCartOptions) => boolean;
   removeItem: (key: string) => void;
   updateQuantity: (key: string, quantity: number) => void;
   increaseQuantity: (key: string) => void;

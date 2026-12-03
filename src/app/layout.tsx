@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Geist_Mono, Plus_Jakarta_Sans } from "next/font/google";
 import { CartDrawer } from "@/components/cart";
 import { AnnouncementBar, Footer, Header } from "@/components/layout";
+import { ToastViewport } from "@/components/ui";
 import { SITE_CONFIG } from "@/lib";
 import "./globals.css";
 
@@ -47,6 +48,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
 
         <Footer />
         <CartDrawer />
+        <ToastViewport />
       </body>
     </html>
   );

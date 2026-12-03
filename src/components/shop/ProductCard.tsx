@@ -5,7 +5,7 @@ import Link from "next/link";
 import { Check, Heart, Plus } from "lucide-react";
 import { useState } from "react";
 import { cn, formatPrice, SITE_CONFIG } from "@/lib";
-import { useCartStore } from "@/store";
+import { useCartStore, useToastStore } from "@/store";
 import type { Product } from "@/types";
 
 interface ProductCardProps {
@@ -26,6 +26,8 @@ export function ProductCard({
   const [wishlisted, setWishlisted] = useState(false);
   const [justAdded, setJustAdded] = useState(false);
   const addItem = useCartStore((state) => state.addItem);
+  const openCart = useCartStore((state) => state.openCart);
+  const showToast = useToastStore((state) => state.showToast);
 
   const hasDiscount =
     typeof product.originalPrice === "number" &&
@@ -47,7 +49,7 @@ export function ProductCard({
     };
     const defaultSize = product.availableSizes?.[0] ?? "OS";
 
-    addItem({
+    const added = addItem({
       productId: product.id,
       slug: product.slug,
       name: product.name,
@@ -59,8 +61,29 @@ export function ProductCard({
       quantity: 1,
     });
 
-    setJustAdded(true);
-    window.setTimeout(() => setJustAdded(false), 1400);
+    if (added) {
+      setJustAdded(true);
+      showToast({
+        title: "Added to shopping bag",
+        description: `${product.name} · ${defaultColor.name}`,
+        variant: "success",
+        action: {
+          label: "View Bag",
+          onClick: openCart,
+        },
+      });
+      window.setTimeout(() => setJustAdded(false), 1400);
+    }
+  };
+
+  const handleToggleWishlist = () => {
+    const next = !wishlisted;
+    setWishlisted(next);
+    showToast({
+      title: next ? "Saved to wishlist (demo)" : "Removed from wishlist",
+      description: product.name,
+      variant: "neutral",
+    });
   };
 
   return (
@@ -99,7 +122,7 @@ export function ProductCard({
         {/* Top-right visual wishlist heart */}
         <button
           type="button"
-          onClick={() => setWishlisted((prev) => !prev)}
+          onClick={handleToggleWishlist}
           aria-label={
             wishlisted
               ? `Remove ${product.name} from wishlist`

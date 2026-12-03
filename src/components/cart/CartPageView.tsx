@@ -19,6 +19,7 @@ import {
   selectCartTotal,
   selectEstimatedShipping,
   useCartStore,
+  useToastStore,
 } from "@/store";
 import { Container, Divider } from "@/components/ui";
 
@@ -33,6 +34,7 @@ export function CartPageView() {
   const decreaseQuantity = useCartStore((state) => state.decreaseQuantity);
   const removeItem = useCartStore((state) => state.removeItem);
   const clearCart = useCartStore((state) => state.clearCart);
+  const showToast = useToastStore((state) => state.showToast);
 
   const itemCount = useCartStore(selectCartCount);
   const subtotal = useCartStore(selectCartSubtotal);
@@ -82,7 +84,13 @@ export function CartPageView() {
             {hasHydrated && items.length > 0 && (
               <button
                 type="button"
-                onClick={clearCart}
+                onClick={() => {
+                  clearCart();
+                  showToast({
+                    title: "Shopping bag cleared",
+                    variant: "neutral",
+                  });
+                }}
                 className="inline-flex items-center gap-1.5 self-start text-[11px] uppercase tracking-[0.14em] text-secondary underline underline-offset-4 transition-colors hover:text-primary sm:self-auto cursor-pointer"
               >
                 <Trash2 className="h-3.5 w-3.5" strokeWidth={1.5} />
@@ -257,7 +265,14 @@ export function CartPageView() {
 
                           <button
                             type="button"
-                            onClick={() => removeItem(item.key)}
+                            onClick={() => {
+                              removeItem(item.key);
+                              showToast({
+                                title: "Removed from shopping bag",
+                                description: item.name,
+                                variant: "neutral",
+                              });
+                            }}
                             className="inline-flex items-center gap-1.5 text-xs text-secondary transition-colors hover:text-primary cursor-pointer"
                           >
                             <Trash2 className="h-3.5 w-3.5" strokeWidth={1.5} />

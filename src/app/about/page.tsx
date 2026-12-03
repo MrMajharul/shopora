@@ -180,10 +180,21 @@ export default function AboutPage() {
               </p>
             </div>
 
-            <div className="border-l-2 border-accent pl-5">
+            <div
+              id="size-guide"
+              className="border-l-2 border-accent pl-5 space-y-2"
+            >
               <p className="text-sm italic leading-relaxed text-primary">
                 &ldquo;Objects made with care become companions to everyday
                 living rather than seasonal replacements.&rdquo;
+              </p>
+              <p className="text-xs leading-relaxed text-secondary">
+                <span className="font-medium text-primary">
+                  Size &amp; Fit Note:
+                </span>{" "}
+                Outerwear and knitwear feature a relaxed architectural drape;
+                choose your usual size for intended volume or size down for a
+                closer line.
               </p>
             </div>
           </div>

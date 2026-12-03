@@ -12,8 +12,8 @@ import {
   selectCartTotal,
   selectEstimatedShipping,
   useCartStore,
+  useToastStore,
 } from "@/store";
-import { Button } from "@/components/ui";
 
 /**
  * Slide-over shopping bag drawer backed by the persistent Zustand cart store.
@@ -27,6 +27,7 @@ export function CartDrawer() {
   const decreaseQuantity = useCartStore((state) => state.decreaseQuantity);
   const removeItem = useCartStore((state) => state.removeItem);
   const clearCart = useCartStore((state) => state.clearCart);
+  const showToast = useToastStore((state) => state.showToast);
 
   const itemCount = useCartStore(selectCartCount);
   const subtotal = useCartStore(selectCartSubtotal);
@@ -88,7 +89,13 @@ export function CartDrawer() {
             {hasHydrated && items.length > 0 && (
               <button
                 type="button"
-                onClick={clearCart}
+                onClick={() => {
+                  clearCart();
+                  showToast({
+                    title: "Shopping bag cleared",
+                    variant: "neutral",
+                  });
+                }}
                 className="text-[10px] uppercase tracking-[0.14em] text-secondary transition-colors hover:text-primary cursor-pointer"
               >
                 Clear
@@ -134,10 +141,12 @@ export function CartDrawer() {
               <p className="mt-1.5 max-w-xs text-xs leading-relaxed text-secondary">
                 Explore the Shopora collection to add curated wardrobe pieces.
               </p>
-              <Link href="/shop" onClick={closeCart} className="mt-6">
-                <Button variant="outline" size="sm">
-                  Continue Shopping
-                </Button>
+              <Link
+                href="/shop"
+                onClick={closeCart}
+                className="mt-6 inline-flex h-9 items-center justify-center border border-primary px-4 text-[11px] font-medium uppercase tracking-[0.14em] text-primary transition-colors duration-200 hover:bg-primary hover:text-background"
+              >
+                Continue Shopping
               </Link>
             </div>
           ) : (
@@ -194,7 +203,14 @@ export function CartDrawer() {
                         </div>
                         <button
                           type="button"
-                          onClick={() => removeItem(item.key)}
+                          onClick={() => {
+                            removeItem(item.key);
+                            showToast({
+                              title: "Removed from shopping bag",
+                              description: item.name,
+                              variant: "neutral",
+                            });
+                          }}
                           aria-label={`Remove ${item.name}`}
                           className="text-secondary transition-colors hover:text-primary cursor-pointer"
                         >

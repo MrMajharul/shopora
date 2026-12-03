@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 import { useState, type FormEvent } from "react";
 import { cn } from "@/lib";
+import { useToastStore } from "@/store";
 import { Container, Divider } from "@/components/ui";
 import { SocialLinks } from "./SocialLinks";
 
@@ -65,6 +66,7 @@ function validateContactForm(values: ContactFormValues): ContactFormErrors {
  * clearly fictional contact details, social links, and client care anchors.
  */
 export function ContactPageView() {
+  const showToast = useToastStore((state) => state.showToast);
   const [values, setValues] = useState<ContactFormValues>(INITIAL_VALUES);
   const [errors, setErrors] = useState<ContactFormErrors>({});
   const [submittedSummary, setSubmittedSummary] = useState<{
@@ -99,6 +101,11 @@ export function ContactPageView() {
       subject: values.subject.trim(),
     });
     setValues(INITIAL_VALUES);
+    showToast({
+      title: "Demo message received",
+      description: values.subject.trim(),
+      variant: "success",
+    });
   };
 
   const errorCount = Object.keys(errors).length;

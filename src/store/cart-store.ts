@@ -4,7 +4,12 @@ import { create } from "zustand";
 import { createJSONStorage, persist } from "zustand/middleware";
 import { PRODUCTS } from "@/data";
 import { SITE_CONFIG, STANDARD_SHIPPING_FEE } from "@/lib";
-import type { AddToCartPayload, CartItem, CartStoreState } from "@/types";
+import type {
+  AddToCartOptions,
+  AddToCartPayload,
+  CartItem,
+  CartStoreState,
+} from "@/types";
 
 function buildCartItemKey(
   productId: string,
@@ -62,7 +67,8 @@ export const useCartStore = create<CartStoreState>()(
       hasHydrated: false,
       lastError: null,
 
-      addItem: (payload: AddToCartPayload) => {
+      addItem: (payload: AddToCartPayload, options?: AddToCartOptions) => {
+        const shouldOpenDrawer = options?.openDrawer ?? false;
         const catalogProduct = PRODUCTS.find(
           (product) => product.id === payload.productId,
         );
@@ -96,7 +102,7 @@ export const useCartStore = create<CartStoreState>()(
           const existing = state.items.find((item) => item.key === key);
           if (existing) {
             return {
-              isOpen: true,
+              isOpen: shouldOpenDrawer ? true : state.isOpen,
               lastError: null,
               items: state.items.map((item) =>
                 item.key === key
@@ -107,7 +113,7 @@ export const useCartStore = create<CartStoreState>()(
           }
 
           return {
-            isOpen: true,
+            isOpen: shouldOpenDrawer ? true : state.isOpen,
             lastError: null,
             items: [
               ...state.items,

@@ -2,6 +2,7 @@
 
 import { ArrowRight, Check } from "lucide-react";
 import { useState, type FormEvent } from "react";
+import { useToastStore } from "@/store";
 import { Container } from "@/components/ui";
 
 /**
@@ -10,6 +11,7 @@ import { Container } from "@/components/ui";
 export function NewsletterSection() {
   const [email, setEmail] = useState("");
   const [subscribedEmail, setSubscribedEmail] = useState<string | null>(null);
+  const showToast = useToastStore((state) => state.showToast);
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -18,6 +20,11 @@ export function NewsletterSection() {
 
     setSubscribedEmail(trimmed);
     setEmail("");
+    showToast({
+      title: "Subscribed to private dispatch (demo)",
+      description: trimmed,
+      variant: "success",
+    });
   };
 
   return (

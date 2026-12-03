@@ -15,6 +15,7 @@ import {
   selectCartCount,
   selectCartSubtotal,
   useCartStore,
+  useToastStore,
 } from "@/store";
 import { Container } from "@/components/ui";
 import {
@@ -116,6 +117,7 @@ export function CheckoutPageView() {
   const items = useCartStore((state) => state.items);
   const hasHydrated = useCartStore((state) => state.hasHydrated);
   const clearCart = useCartStore((state) => state.clearCart);
+  const showToast = useToastStore((state) => state.showToast);
   const itemCount = useCartStore(selectCartCount);
   const subtotal = useCartStore(selectCartSubtotal);
 
@@ -190,6 +192,11 @@ export function CheckoutPageView() {
 
     setConfirmedOrder(orderSnapshot);
     clearCart();
+    showToast({
+      title: `Demo order ${orderNumber} confirmed`,
+      description: "Your shopping bag has been cleared.",
+      variant: "success",
+    });
   };
 
   const errorCount = Object.keys(errors).length;

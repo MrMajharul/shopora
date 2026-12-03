@@ -55,10 +55,10 @@ export function Header() {
   return (
     <>
       <header className="sticky top-0 z-40 border-b border-border bg-background/95 backdrop-blur-md">
-        <Container className="flex h-16 items-center justify-between gap-6">
+        <Container className="flex h-16 items-center justify-between gap-3 sm:gap-6">
           {/* Left: Brand logo + Desktop navigation */}
-          <div className="flex items-center gap-8 lg:gap-12">
-            <div className="flex items-center gap-3">
+          <div className="flex items-center gap-6 lg:gap-12">
+            <div className="flex items-center gap-2 sm:gap-3">
               <button
                 type="button"
                 onClick={() => setMobileMenuOpen(true)}
@@ -70,7 +70,7 @@ export function Header() {
 
               <Link
                 href="/"
-                className="text-base font-medium uppercase tracking-[0.28em] text-primary transition-opacity duration-200 hover:opacity-75"
+                className="text-sm font-medium uppercase tracking-[0.2em] text-primary transition-opacity duration-200 hover:opacity-75 sm:text-base sm:tracking-[0.28em]"
               >
                 {SITE_CONFIG.name}
               </Link>
@@ -105,7 +105,7 @@ export function Header() {
           </div>
 
           {/* Right: Utility icons */}
-          <div className="flex items-center gap-4 sm:gap-5">
+          <div className="flex items-center gap-2 sm:gap-4">
             <button
               type="button"
               onClick={() => setSearchOpen((prev) => !prev)}
