@@ -11,6 +11,7 @@ export const SITE_CONFIG: SiteConfig = {
 };
 
 export const STANDARD_SHIPPING_FEE = 12;
+export const EXPRESS_SHIPPING_FEE = 24;
 
 export const DESIGN_TOKENS = {
   background: "#FAF9F6",

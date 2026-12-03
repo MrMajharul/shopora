@@ -1,5 +1,9 @@
-/**
- * Checkout components module.
- * Ready for shipping form, order summary, and payment confirmation flow.
- */
-export {};
+export {
+  CheckoutConfirmation,
+  type ConfirmedDemoOrder,
+} from "./CheckoutConfirmation";
+export {
+  CheckoutOrderSummary,
+  type DeliveryMethod,
+} from "./CheckoutOrderSummary";
+export { CheckoutPageView } from "./CheckoutPageView";
