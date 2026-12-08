@@ -142,8 +142,8 @@ export function ProductCard({
           />
         </button>
 
-        {/* Bottom Quick Add Bar (always visible on mobile, reveal on hover on desktop) */}
-        <div className="absolute inset-x-3 bottom-3 transition-all duration-300 md:translate-y-2 md:opacity-0 md:group-hover:translate-y-0 md:group-hover:opacity-100 md:group-focus-within:translate-y-0 md:group-focus-within:opacity-100">
+        {/* Bottom Quick Add Bar (visible on mobile & tablet touch, reveal on hover on desktop) */}
+        <div className="absolute inset-x-3 bottom-3 transition-all duration-300 lg:translate-y-2 lg:opacity-0 lg:group-hover:translate-y-0 lg:group-hover:opacity-100 lg:group-focus-within:translate-y-0 lg:group-focus-within:opacity-100">
           <button
             type="button"
             disabled={!product.inStock}

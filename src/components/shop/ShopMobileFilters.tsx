@@ -74,7 +74,7 @@ export function ShopMobileFilters({
             type="text"
             value={searchQuery}
             onChange={(event) => onSearchChange(event.target.value)}
-            placeholder="Search products..."
+            placeholder="Search pieces..."
             className="h-10 w-full bg-transparent px-2.5 text-xs text-primary placeholder:text-secondary focus:outline-none"
           />
           {searchQuery && (
@@ -92,16 +92,17 @@ export function ShopMobileFilters({
         <button
           type="button"
           onClick={onOpen}
-          className="inline-flex h-10 shrink-0 items-center gap-2 border border-border bg-background px-4 text-[11px] font-medium uppercase tracking-[0.14em] text-primary transition-colors hover:border-primary cursor-pointer"
+          className="inline-flex h-10 shrink-0 items-center gap-2 border border-border bg-background px-3.5 text-[11px] font-medium uppercase tracking-[0.14em] text-primary transition-colors hover:border-primary sm:px-4 cursor-pointer"
         >
           <SlidersHorizontal className="h-3.5 w-3.5" strokeWidth={1.5} />
-          <span>Filter &amp; Sort</span>
+          <span>Filter</span>
+          <span className="hidden min-[380px]:inline">&amp; Sort</span>
         </button>
       </div>
 
       {/* Scrollable Quick Category Pills */}
       <div
-        className="-mx-4 flex items-center gap-2 overflow-x-auto px-4 pb-1 sm:-mx-6 sm:px-6"
+        className="-mx-4 flex items-center gap-2 overflow-x-auto px-4 pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:-mx-6 sm:px-6"
         role="group"
         aria-label="Category filter shortcuts"
       >
